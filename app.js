@@ -1,4 +1,4 @@
-import {uid,today,blankState,validateState,generateQuests,completeQuest,goalProgress} from './core.js';
+import {uid,today,blankState,validateState,generateQuests,completeQuest,goalProgress} from './core.js?v=4';
 
 const STORAGE='system-state-v1', BACKUP='system-state-backup-v1', CONFIG='system-cloud-config-v1', SESSION='system-cloud-session-v1';
 const $ = selector => document.querySelector(selector);
@@ -121,4 +121,4 @@ $('#editor').addEventListener('submit',async event=>{event.preventDefault();cons
 $('#import-file').addEventListener('change',async event=>{try{const file=event.target.files[0];if(!file)return;if(file.size>10*1024*1024)throw new Error(t('fileError'));const imported=validateState(JSON.parse(await file.text()));if(confirm(t('confirmImport'))){checkpoint();const old=state;state=imported;if(!update(()=>{}))state=old;else toast(t('imported'));}}catch(e){toast(e.message);}finally{event.target.value='';}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync(false);});window.addEventListener('online',()=>sync(false));
 try{const existing=read(STORAGE,null);if(existing)state=validateState(existing);config=read(CONFIG,{});try{session=JSON.parse(sessionStorage.getItem(SESSION));}catch{}dirty=localStorage.getItem('system-dirty')==='1';await loadPersonalLink();}catch(e){toast(e.message||t('bootstrapError'));}
-render();if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});if(session)sync(false);
+render();if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=4', {updateViaCache:'none'}).catch(()=>{});if(session)sync(false);
