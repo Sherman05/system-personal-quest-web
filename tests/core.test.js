@@ -22,3 +22,8 @@ test('completing a quest once updates XP and its source item exactly once',()=>{
 test('reject invalid imports without accepting broken collections',()=>{
   assert.throws(()=>validateState({Matrix:{MainGoal:'x',Directions:[]}}));const state=blankState();state.Quests=[{Title:'x',XpReward:-1}];assert.throws(()=>validateState(state));
 });
+test('repair legacy Windows localization on matrix quests while preserving custom quests',()=>{
+  const state=blankState(),item=state.Matrix.Directions[0].Items[0];item.Title='Actual matrix action';
+  state.Quests=[{Id:'matrix',Title:'Wrong legacy title',LocalizationKey:'Quest.Japanese',Type:'MATRIX',SourceMatrixItemId:item.Id,XpReward:5,IsCompleted:false},{Id:'custom',Title:'My own task',Type:'DAILY',XpReward:5}];
+  const loaded=validateState(state);assert.equal(loaded.Quests[0].Title,item.Title);assert.equal(loaded.Quests[0].LocalizationKey,null);assert.equal(loaded.Quests[1].Title,'My own task');
+});

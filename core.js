@@ -19,6 +19,11 @@ export function validateState(value) {
     if (!Array.isArray(value[name]) || value[name].length > 50000 || value[name].some(item => !item || typeof item !== 'object' || Array.isArray(item))) throw new Error('Invalid collection: '+name);
   }
   for (const q of value.Quests) if (typeof q.Title !== 'string' || !Number.isFinite(q.XpReward) || q.XpReward < 0 || q.XpReward > 10000) throw new Error('Invalid quest');
+  for (const q of value.Quests.filter(q => q.Type === 'MATRIX')) {
+    q.LocalizationKey = null;
+    const source = value.Matrix.Directions.flatMap(d => d.Items).find(i => i.Id === q.SourceMatrixItemId);
+    if (source && !q.IsCompleted) q.Title = source.Title;
+  }
   for (const g of value.Goals) if (typeof g.Name !== 'string' || !Number.isFinite(g.CurrentValue) || !Number.isFinite(g.TargetValue)) throw new Error('Invalid goal');
   for (const j of value.JournalEntries) if (typeof j.Title !== 'string' || typeof j.Body !== 'string') throw new Error('Invalid journal');
   for (const q of value.Quotes) if (typeof q.Text !== 'string') throw new Error('Invalid quote');
