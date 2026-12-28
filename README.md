@@ -15,7 +15,7 @@ A dark, mobile-first personal planner. Runs as an installable offline web app on
 ## Install on iPhone
 
 Open the site in Safari → Share → Add to Home Screen → Open as Web App.
-Browser and installed app storage can differ. Open the personal link in the installed app, or import a backup there. You can also use the cloud account to transfer data.
+Browser and installed app storage can differ. In Settings, choose Open personal link and paste your link, or import a backup there. You can also use the cloud account to transfer data.
 
 ## Personal data
 
